@@ -8,7 +8,8 @@
 //   ordtest lint     SPEC                      check the tests themselves: blocks, dumps, ranges, JSON
 //   ordtest coverage SPEC                      rules that no test names, by letter
 //   ordtest run      SPEC [--dump CMD] [--fmt CMD] [--from-json CMD] [--to-json CMD]
-//                         [--from-csv CMD] [--to-csv CMD] [--graph CMD] [--change CMD] [--only ID]...
+//                         [--from-csv CMD] [--to-csv CMD] [--csv-to-ord CMD] [--graph CMD] [--change CMD]
+//                         [--only ID]...
 //
 // run gives each input on standard input to the command for the test's kind and compares
 // standard output with the expected output (T7): byte for byte, or as JSON values for
@@ -25,7 +26,7 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 const QUOTES = ['`', '"'];
-const KINDS = ['fmt', 'from-json', 'to-json', 'from-csv', 'to-csv', 'graph', 'change'];
+const KINDS = ['fmt', 'from-json', 'to-json', 'from-csv', 'to-csv', 'csv-to-ord', 'graph', 'change'];
 const OPTIONS = new Set(['ranges', 'labels', ...KINDS]);
 const RULE_ID = /^[A-Z]\d+[a-z]?(\.\d+)?$/;
 const TODAY = /^today:(\d{4}-\d{2}-\d{2})$/;      // T4
